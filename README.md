@@ -96,29 +96,16 @@ As regras por trás dessas telas (papéis e permissões, modos de agendamento, a
 
 ```mermaid
 flowchart TB
-    U["Cliente e equipe<br/>(navegador)"] --> C
+    U["Navegador<br/>cliente e equipe"] --> C
+    G["GitHub Actions<br/>deploy por SSH"] --> VPS
+    A["Gateway de pagamento<br/>checkout e webhook"] <--> W
 
     subgraph VPS["VPS com Docker Compose"]
-        C["Caddy<br/>TLS com certificado curinga<br/>e arquivos públicos"]
-        W["Aplicação Next.js<br/>resolve a loja pelo endereço"]
-        K["Worker pg-boss<br/>8 filas e crons"]
-        Z["Serviço de WhatsApp<br/>(Baileys)"]
-        DB[("PostgreSQL 16<br/>dados, fila e outbox")]
-        C --> W
-        W --> DB
-        K --> DB
-        Z --> DB
+        C["Caddy<br/>TLS curinga"] --> W["Next.js<br/>resolve a loja"]
+        W --> DB[("PostgreSQL 16<br/>dados e filas")]
+        K["Worker pg-boss<br/>crons e e-mail"] --> DB
+        Z["WhatsApp<br/>(Baileys)"] --> DB
     end
-
-    W <-- "checkout hospedado<br/>e webhook" --> A["Gateway de pagamento<br/>(assinatura da plataforma)"]
-    K --> M["E-mail transacional<br/>(SMTP)"]
-    Z --> WA["WhatsApp"]
-
-    subgraph CI["GitHub Actions"]
-        V["7 etapas de validação:<br/>tipos, lint, testes e build"] --> I["3 imagens Docker"]
-    end
-    I --> R["GitHub Container Registry"]
-    R -- "deploy por SSH:<br/>migrations e subida" --> VPS
 ```
 
 ## Decisões técnicas

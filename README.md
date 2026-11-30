@@ -175,7 +175,7 @@ Desenvolvi o Agendarium com agentes de código: Claude Code até setembro de 202
 
 ## Status
 
-No ar em [agendarium.net](https://agendarium.net), em fase de validação. A loja de demonstração roda com dados fictícios, recriados a partir do seed do projeto.
+No ar em [agendarium.net](https://agendarium.net) e apto a receber clientes. A loja de demonstração roda com dados fictícios, recriados a partir do seed do projeto.
 
 ## Contato
 

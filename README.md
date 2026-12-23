@@ -1,9 +1,9 @@
 # Agendarium
 
-SaaS multi-tenant de agendamento e gestão para pequenos estabelecimentos de serviços, como barbearias e salões. Construí sozinho, entre junho e outubro de 2026, com Next.js, TypeScript e PostgreSQL: 139 mil linhas de TypeScript, 59 modelos de banco, 117 rotas e 697 testes automatizados.
+SaaS multi-tenant de agendamento e gestão para pequenos estabelecimentos de serviços, como barbearias e salões. Construí sozinho, entre junho e outubro de 2026, com Next.js, TypeScript e PostgreSQL: 140 mil linhas de TypeScript, 59 modelos de banco, 117 rotas e 697 testes automatizados.
 
 - **Produto:** [agendarium.net](https://agendarium.net), no ar com algumas lojas de teste, apto a receber clientes.
-- **Loja de demonstração:** [barbearia.agendarium.net](https://barbearia.agendarium.net), com dados fictícios
+- **Loja de demonstração:** [barbearia-exemplo.agendarium.net](https://barbearia-exemplo.agendarium.net), com dados fictícios
 
 O código é privado, porque o Agendarium vai ser operado como serviço. Este repositório mostra o produto, a arquitetura e as decisões técnicas, sem código-fonte.
 
@@ -49,7 +49,7 @@ Cada loja tem duas superfícies: a **Vitrine**, página pública no endereço pr
 
 **Para o cliente da loja**
 
-- **Vitrine** em subdomínio próprio, com serviços, produtos e planos, e com a identidade da loja: 8 temas de cor, 3 tipografias e 4 formatos.
+- **Vitrine** em subdomínio próprio, com serviços, produtos e planos, e com a identidade da loja: 20 temas de cor, 3 tipografias e 4 formatos.
 - **Agendamento online** sem login ou com cadastro, com ou sem aprovação. O profissional aparece pelo próximo horário livre, e um pedido que ninguém atende inteiro é dividido em vez de recusado.
 - **Área do cliente** com reservas, planos e avisos, e login por senha, Google ou link mágico.
 - **Formulário público protegido** por limite por IP, campo-isca, CAPTCHA e teto de reservas por cliente.
@@ -167,7 +167,7 @@ As outras seis: cobrança sem tocar em dado de cartão, fila e crons no PostgreS
 - **697 testes automatizados:** 568 unitários, sobre funções puras e sem infraestrutura, e 129 de integração contra um PostgreSQL real, com as mesmas migrations do deploy, que testam também o que só existe em SQL.
 - **TypeScript em modo estrito** em toda a aplicação e **lint com zero avisos tolerados**.
 - **CI em 7 etapas** a cada push em `master`: typecheck da aplicação e do worker, lint, testes unitários, testes de integração, validação do schema, conferência das migrations e build.
-- **Entrega pela mesma esteira:** 3 imagens Docker (aplicação, migrador e proxy) publicadas no GitHub Container Registry e deploy por SSH, que aplica as 48 migrations versionadas e sobe os serviços. Nada é compilado no servidor.
+- **Entrega pela mesma esteira:** 3 imagens Docker (aplicação, migrador e proxy) publicadas no GitHub Container Registry e deploy por SSH, que aplica as 49 migrations versionadas e sobe os serviços. Nada é compilado no servidor.
 
 ## IA no desenvolvimento
 

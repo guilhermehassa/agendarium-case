@@ -25,6 +25,7 @@ Sete lojas, uma por nicho, cada uma com identidade, equipe e catálogo próprios
 
 **A mesma página com a identidade de quatro lojas: Personal, Manicure, Estética e Tatuagem**
 
+<p>
   <img src="prints/loja-personal.webp" width="180" alt="Vitrine da Personal Exemplo no celular: cor índigo, cantos arredondados e títulos em fonte condensada">
   &nbsp;
   <img src="prints/loja-manicure.webp" width="180" alt="Vitrine da Manicure Exemplo no celular: cor rosa, botões redondos e títulos em fonte sem serifa">
@@ -32,6 +33,7 @@ Sete lojas, uma por nicho, cada uma com identidade, equipe e catálogo próprios
   <img src="prints/loja-estetica.webp" width="180" alt="Vitrine da Estética Exemplo no celular: cor sálvia, cantos suaves e textos em fonte com serifa">
   &nbsp;
   <img src="prints/loja-tatuagem.webp" width="180" alt="Vitrine da Tatuagem Exemplo no celular: cor grafite, cantos retos e títulos em fonte sem serifa">
+</p>
 
 ## Telas
 
@@ -47,11 +49,13 @@ A Barbearia Exemplo, com o gestor logado, em telas de setembro de 2026. Os dados
 
 **No celular: a vitrine, os planos que a loja vende e a lista de comandas do painel**
 
+<p>
   <img src="prints/celular-vitrine.png" width="240" alt="Vitrine da loja no celular, com o botão fixo Agendar horário">
   &nbsp;
   <img src="prints/celular-planos.png" width="240" alt="Aba Planos da vitrine no celular: os clubes da loja, com preço mensal, serviços cobertos e o botão Quero assinar">
   &nbsp;
   <img src="prints/celular-comandas.png" width="240" alt="Lista de comandas no painel, no celular, com os botões Nova comanda e Venda de produtos, busca e filtros">
+</p>
 
 <details>
 <summary>Mais telas: caixa e relatórios</summary>

@@ -1,17 +1,41 @@
 # Agendarium
 
-SaaS multi-tenant de agendamento e gestão para pequenos estabelecimentos de serviços, como barbearias e salões. Construí sozinho, entre junho e outubro de 2026, com Next.js, TypeScript e PostgreSQL: 140 mil linhas de TypeScript, 59 modelos de banco, 117 rotas e 697 testes automatizados.
+SaaS multi-tenant de agendamento e gestão para pequenos estabelecimentos de serviços, como barbearias e salões. Construí sozinho, desde junho de 2026, com Next.js, TypeScript e PostgreSQL: 140 mil linhas de TypeScript, 59 modelos de banco, 117 rotas e 697 testes automatizados.
 
-- **Produto:** [agendarium.net](https://agendarium.net), no ar com algumas lojas de teste, apto a receber clientes.
-- **Loja de demonstração:** [barbearia-exemplo.agendarium.net](https://barbearia-exemplo.agendarium.net), com dados fictícios
+- **Produto:** [agendarium.net](https://agendarium.net), no ar com sete lojas de exemplo, apto a receber clientes.
+- **Para ver funcionando:** [barbearia-exemplo.agendarium.net](https://barbearia-exemplo.agendarium.net) ou uma das outras [lojas de exemplo](#lojas-de-exemplo), com dados fictícios
 
 O código é privado, porque o Agendarium vai ser operado como serviço. Este repositório mostra o produto, a arquitetura e as decisões técnicas, sem código-fonte.
 
-![Vitrine da loja de demonstração: capa, logo, botões de contato, abas Agendar, Produtos e Planos e a lista de serviços com preço e duração](prints/vitrine.png)
+![Vitrine da Barbearia Exemplo no tema escuro: capa, logo, botões de contato, abas Agendar, Produtos e Planos e a lista de serviços com preço e duração](prints/vitrine.webp)
+
+## Lojas de exemplo
+
+Sete lojas, uma por nicho, cada uma com identidade, equipe e catálogo próprios. A página de cada loja é pública, e o painel aparece nas telas mais abaixo. Os dados são fictícios: o seed do projeto gera cerca de 7 mil agendamentos, com seis meses de histórico em comandas, caixa e relatórios.
+
+| Loja | O que ela demonstra |
+| --- | --- |
+| [Barbearia](https://barbearia-exemplo.agendarium.net) | Produtos, planos de cliente e as três formas de comissionar um plano |
+| [Salão](https://salao-exemplo.agendarium.net) | Equipe de 7 pessoas, com recepção e uma gestora que só administra |
+| [Manicure](https://manicure-exemplo.agendarium.net) | Serviço curto, retorno semanal e plano de cliente |
+| [Estética](https://estetica-exemplo.agendarium.net) | Profissional solo que escolhe quem atende, com venda de produtos |
+| [Cílios](https://cilios-exemplo.agendarium.net) | Recepção que aprova as solicitações, com plano de cliente |
+| [Personal](https://personal-exemplo.agendarium.net) | Profissional solo que vive de mensalidade |
+| [Tatuagem](https://tatuagem-exemplo.agendarium.net) | Sessões longas ao lado de serviços curtos, com venda de produtos |
+
+**A mesma página com a identidade de quatro lojas: Personal, Manicure, Estética e Tatuagem**
+
+  <img src="prints/loja-personal.webp" width="180" alt="Vitrine da Personal Exemplo no celular: cor índigo, cantos arredondados e títulos em fonte condensada">
+  &nbsp;
+  <img src="prints/loja-manicure.webp" width="180" alt="Vitrine da Manicure Exemplo no celular: cor rosa, botões redondos e títulos em fonte sem serifa">
+  &nbsp;
+  <img src="prints/loja-estetica.webp" width="180" alt="Vitrine da Estética Exemplo no celular: cor sálvia, cantos suaves e textos em fonte com serifa">
+  &nbsp;
+  <img src="prints/loja-tatuagem.webp" width="180" alt="Vitrine da Tatuagem Exemplo no celular: cor grafite, cantos retos e títulos em fonte sem serifa">
 
 ## Telas
 
-A loja de demonstração, com o gestor logado. Os dados são fictícios e vêm do seed do projeto.
+A Barbearia Exemplo, com o gestor logado, em telas de setembro de 2026. Os dados são fictícios e vêm do seed do projeto.
 
 **Agenda da semana de um profissional**
 
@@ -49,7 +73,7 @@ Cada loja tem duas superfícies: a **Vitrine**, página pública no endereço pr
 
 **Para o cliente da loja**
 
-- **Vitrine** em subdomínio próprio, com serviços, produtos e planos, e com a identidade da loja: 20 temas de cor, 3 tipografias e 4 formatos.
+- **Vitrine** em subdomínio próprio, com serviços, produtos e planos, e com a identidade da loja: 20 temas de cor, 3 tipografias e 4 formatos. A cor vale também para a área do cliente, o painel e os e-mails.
 - **Agendamento online** sem login ou com cadastro, com ou sem aprovação. O profissional aparece pelo próximo horário livre, e um pedido que ninguém atende inteiro é dividido em vez de recusado.
 - **Área do cliente** com reservas, planos e avisos, e login por senha, Google ou link mágico.
 - **Formulário público protegido** por limite por IP, campo-isca, CAPTCHA e teto de reservas por cliente.
@@ -110,7 +134,7 @@ flowchart TB
 
 ## Decisões técnicas
 
-Seis das 12 decisões registradas no projeto. Todas, com mais detalhe, estão em [docs/decisoes-tecnicas.md](docs/decisoes-tecnicas.md).
+Seis das 13 decisões registradas no projeto. Todas, com mais detalhe, estão em [docs/decisoes-tecnicas.md](docs/decisoes-tecnicas.md).
 
 ### 1. Agendamento duplo impedido pelo banco
 
@@ -160,7 +184,7 @@ EXCLUDE (profissional WITH =, intervalo(inicio, fim) WITH &&)
 - **Por quê:** existe uma regra só, testável sem banco, e o estado gravado conta a história da conta.
 - **Trade-off:** as transições dependem de jobs, então a leitura aplica o corte da suspensão como segunda camada, sem depender de o job ter rodado.
 
-As outras seis: cobrança sem tocar em dado de cartão, fila e crons no PostgreSQL em vez de Redis, dinheiro derivado em vez de marcado à mão, cada loja no próprio subdomínio, testes separados pelo custo de rodar e o worker com as mesmas regras da aplicação.
+As outras sete: cobrança sem tocar em dado de cartão, fila e crons no PostgreSQL em vez de Redis, dinheiro derivado em vez de marcado à mão, cada loja no próprio subdomínio, testes separados pelo custo de rodar, o worker com as mesmas regras da aplicação e a cor da loja em paleta fechada.
 
 ## Qualidade e entrega
 
@@ -171,11 +195,11 @@ As outras seis: cobrança sem tocar em dado de cartão, fila e crons no PostgreS
 
 ## IA no desenvolvimento
 
-Desenvolvi o Agendarium com agentes de código: Claude Code até setembro de 2026 e Codex desde então. Arquivos de instruções desde a raiz trazem a stack, as regras que não podem ser quebradas e o mapa da documentação. São 5 subagents especializados (backend e banco, frontend e design system, DevOps, texto de interface e QA), 16 skills por domínio, como migrations e guarda de multi-tenant, e um hook que impede edição fora de uma branch de trabalho. Antes de mexer numa área, o agente lê a página da funcionalidade e o registro datado de decisões. Ele não faz commit, push nem merge: eu reviso o código gerado, e a promoção para `master` passa por uma rotina que só eu disparo, com a bateria completa de validação.
+Desenvolvi o Agendarium com agentes de código: Claude Code e, entre setembro e novembro de 2026, Codex. Um arquivo de instruções na raiz traz a stack, as regras que não podem ser quebradas e o mapa da documentação. São 5 subagents especializados (backend e banco, frontend e design system, DevOps, texto de interface e QA), 15 skills por domínio, como migrations e guarda de multi-tenant, e um hook que impede edição fora de uma branch de trabalho. Antes de mexer numa área, o agente lê a página da funcionalidade e o registro datado de decisões. Ele não faz commit, push nem merge: eu reviso o código gerado, e a promoção para `master` passa por uma rotina que só eu disparo, com a bateria completa de validação.
 
 ## Status
 
-No ar em [agendarium.net](https://agendarium.net) e apto a receber clientes. A loja de demonstração roda com dados fictícios, recriados a partir do seed do projeto.
+No ar em [agendarium.net](https://agendarium.net) e apto a receber clientes. As sete lojas de exemplo rodam com dados fictícios, gerados pelo seed do projeto.
 
 ## Contato
 

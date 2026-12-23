@@ -177,3 +177,17 @@ estado → efeito:  liberado | restrito | bloqueado
 - **Decisão:** o worker é um bundle que importa os mesmos módulos de regra da aplicação.
 - **Por quê:** regra de dinheiro tem uma versão só.
 - **Trade-off:** as dependências externas do bundle são declaradas explicitamente no build.
+
+## 13. Cor da loja em paleta fechada
+
+- **Problema:** a loja quer a cor da própria marca, e essa cor aparece em botões, textos e fundos, no tema claro e no escuro, ao lado das cores de status da agenda. Um seletor livre deixaria gravar uma cor que não se lê.
+- **Decisão:** a loja escolhe entre 20 cores fixas. Cada uma tem valores próprios para o tema claro e para o escuro, e o servidor recusa qualquer cor fora da lista.
+- **Por quê:** o contraste de cada opção é conhecido antes de a loja escolher. O texto dos botões tem no mínimo 5,2:1 nas 20 cores e nos dois temas, acima dos 4,5:1 recomendados pela WCAG.
+- **Trade-off:** a loja fica com a cor mais próxima da marca, e não com o tom exato. E há uma exceção mantida de propósito: o Dourado, usado como texto sobre fundo branco, fica em 1,9:1, abaixo do recomendado.
+
+**Como funciona**
+
+- A cor de texto e a cor de preenchimento são valores separados. O texto precisa contrastar com o fundo da página, e o botão, com o texto que vai por cima dele.
+- A mesma escolha vale para a vitrine, a área do cliente, o painel e os e-mails. Os e-mails levam uma cópia literal dos valores, porque não dá para contar com variáveis de CSS em programas de e-mail.
+- O contraste é calculado por script, fora da CI. Mudar um tom exige refazer a conferência.
+- A passagem de 8 para 20 cores retirou três opções, com lojas já gravadas no banco. O PostgreSQL não remove valor de enum, então a migration cria o tipo novo, converte a coluna e descarta o antigo. Antes disso, ela move para a cor padrão as lojas que usavam uma cor retirada, porque a conversão falharia nessas linhas.
